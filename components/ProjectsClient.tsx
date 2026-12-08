@@ -87,7 +87,7 @@ export default function ProjectsClient() {
 
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 20 }}>
                     <span className="skill-pill" style={{ fontSize: 12, color: project.color, borderColor: project.color + "55" }}>{project.category}</span>
-                    {project.solo ? (
+                    {project.solo && !project.hideSoloChip ? (
                       <span className="skill-pill" style={{ fontSize: 12, color: "#43e97b", borderColor: "rgba(67,233,123,0.3)" }}>✨ Solo Project</span>
                     ) : (
                       <span className="skill-pill" style={{ fontSize: 12, color: "#f7b731", borderColor: "rgba(247,183,49,0.3)" }}>👥 {project.team}</span>

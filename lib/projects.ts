@@ -9,6 +9,7 @@ export interface Project {
   label: string;
   image: string;
   linkLabel?: string;
+  hideSoloChip?: boolean;
   category: "Client Work" | "Team Project" | "Personal Project";
   emoji: string;
   color: string;
@@ -29,6 +30,8 @@ export const projects: Project[] = [
     url: "https://hazem-elrayan.com",
     label: "Client work · Built solo · In production",
     image: "/projects/hazem-el-rayan-parliamentary-services-portal.png",
+    linkLabel: "View live site",
+    hideSoloChip: true,
     category: "Client Work",
     emoji: "🌐",
     color: "#6c63ff",

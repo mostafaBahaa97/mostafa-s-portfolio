@@ -87,7 +87,7 @@ export default function HomeClient() {
                 ))}
               </div>
               <div style={{ width: 1, height: 32, background: "var(--border)", flexShrink: 0 }} />
-              {[["7", "Live Projects"], ["3+", "Years Exp"]].map(([num, label]) => (
+              {[["7", "Live Projects"], ["1.5+", "Years Exp"]].map(([num, label]) => (
                 <div key={label}>
                   <div style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: 22, color: "var(--accent)" }}>{num}</div>
                   <div style={{ fontSize: 12, color: "var(--text-muted)" }}>{label}</div>
