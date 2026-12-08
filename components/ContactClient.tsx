@@ -1,7 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { HiArrowRight, HiMail, HiLocationMarker } from "react-icons/hi";
+import { HiMail, HiLocationMarker, HiPhone } from "react-icons/hi";
 import { FaWhatsapp, FaGithub, FaLinkedin } from "react-icons/fa";
 
 const fadeUp = (delay = 0) => ({
@@ -11,35 +10,11 @@ const fadeUp = (delay = 0) => ({
 });
 
 export default function ContactClient() {
-  const [isLoading, setIsLoading] = useState(false);
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setIsLoading(true);
-    const myForm = event.target as HTMLFormElement;
-    const formData = {
-      name: (myForm.elements.namedItem("name") as HTMLInputElement).value,
-      email: (myForm.elements.namedItem("email") as HTMLInputElement).value,
-      subject: (myForm.elements.namedItem("subject") as HTMLInputElement).value,
-      message: (myForm.elements.namedItem("message") as HTMLTextAreaElement).value,
-    };
-    try {
-      const response = await fetch("https://formspree.io/f/xpwyywvn", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      if (response.ok) { setStatus("success"); myForm.reset(); }
-      else setStatus("error");
-    } catch { setStatus("error"); }
-    finally { setIsLoading(false); }
-  };
-
   const contacts = [
-    { icon: HiMail,          label: "Email",     value: "mostafabahaa899@gmail.com",    href: "mailto:mostafabahaa899@gmail.com",           color: "#6c63ff" },
-    { icon: FaWhatsapp,      label: "WhatsApp",  value: "+20 100 780 9902",  href: "https://wa.me/201007809902",      color: "#25D366" },
-    { icon: HiLocationMarker, label: "Location", value: "Alexandria, Egypt",             href: "#",                               color: "#ff6584" },
+    { icon: HiMail, label: "Email", value: "mostafa.bahaaeldin.dev@gmail.com", href: "mailto:mostafa.bahaaeldin.dev@gmail.com", color: "#6c63ff" },
+    { icon: FaWhatsapp, label: "WhatsApp", value: "+20 100 780 9902", href: "https://wa.me/201007809902", color: "#25D366" },
+    { icon: HiPhone, label: "Phone", value: "+20 100 780 9902", href: "tel:+201007809902", color: "#43e97b" },
+    { icon: HiLocationMarker, label: "Location", value: "Alexandria, Egypt", href: "#", color: "#ff6584" },
   ];
 
   const socials = [
@@ -57,10 +32,10 @@ export default function ContactClient() {
         <motion.div {...fadeUp()} style={{ textAlign: "center", marginBottom: 60 }}>
           <span className="section-tag">Get in Touch</span>
           <h1 className="contact-title">
-            Let's <span className="accent-text">Connect</span>
+            Let&apos;s <span className="accent-text">Connect</span>
           </h1>
           <p style={{ fontSize: 16, color: "var(--text-muted)", maxWidth: 460, margin: "0 auto", lineHeight: 1.8 }}>
-            Have a project in mind? Want to collaborate? Or just want to say hi? I'd love to hear from you.
+            Have a project in mind? Want to collaborate? Or just want to say hi? I&apos;d love to hear from you.
           </p>
         </motion.div>
 
@@ -109,67 +84,11 @@ export default function ContactClient() {
                 <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, color: "#43e97b", fontSize: 13 }}>Available for Work</span>
               </div>
               <p style={{ fontSize: 13, color: "var(--text-muted)", lineHeight: 1.6 }}>
-                Open to freelance projects, full-time positions, and exciting collaborations. Let's build something great!
+                Open to freelance projects, full-time positions, and exciting collaborations. Let&apos;s build something great!
               </p>
             </motion.div>
           </div>
 
-          {/* Right – Form */}
-          <motion.div {...fadeUp(0.15)} className="card" style={{ padding: "32px 28px" }}>
-            <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 20, fontWeight: 700, marginBottom: 24 }}>Send a Message</h2>
-
-            {status === "success" ? (
-              <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} style={{ textAlign: "center", padding: "32px 16px" }}>
-                <div style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
-                <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: 20, fontWeight: 700, marginBottom: 8 }}>Message Sent!</h3>
-                <p style={{ color: "var(--text-muted)", marginBottom: 24 }}>Thank you! I'll get back to you as soon as possible.</p>
-                <button onClick={() => setStatus("idle")} className="btn-primary">Send Another</button>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                <div className="form-row">
-                  <div>
-                    <label className="form-label">NAME</label>
-                    <input name="name" type="text" placeholder="Your name" className="input" required disabled={isLoading} />
-                  </div>
-                  <div>
-                    <label className="form-label">EMAIL</label>
-                    <input name="email" type="email" placeholder="your@email.com" className="input" required disabled={isLoading} />
-                  </div>
-                </div>
-                <div>
-                  <label className="form-label">SUBJECT</label>
-                  <input name="subject" type="text" placeholder="What's this about?" className="input" required disabled={isLoading} />
-                </div>
-                <div>
-                  <label className="form-label">MESSAGE</label>
-                  <textarea name="message" placeholder="Tell me about your project or idea..." className="input" required disabled={isLoading} style={{ minHeight: 130, resize: "vertical" }} />
-                </div>
-
-                {status === "error" && (
-                  <p style={{ color: "#ff6584", fontSize: 13 }}>⚠️ Something went wrong. Please try again.</p>
-                )}
-
-                <motion.button
-                  type="submit"
-                  className="btn-primary"
-                  disabled={isLoading}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "13px 28px", fontSize: 15 }}
-                >
-                  {isLoading ? (
-                    <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      <span style={{ width: 16, height: 16, border: "2px solid rgba(255,255,255,0.3)", borderTopColor: "white", borderRadius: "50%", animation: "spin 0.8s linear infinite", display: "inline-block" }} />
-                      Sending...
-                    </span>
-                  ) : (
-                    <><span>Send Message</span><HiArrowRight size={18} /></>
-                  )}
-                </motion.button>
-              </form>
-            )}
-          </motion.div>
         </div>
       </div>
 
@@ -190,30 +109,16 @@ export default function ContactClient() {
         }
         .contact-grid {
           display: grid;
-          grid-template-columns: 1fr 1.5fr;
+          grid-template-columns: 1fr;
+          max-width: 424px;
+          margin: 0 auto;
           gap: 32px;
           align-items: start;
         }
-        .form-row {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 14px;
-        }
-        .form-label {
-          font-size: 11px;
-          color: var(--text-muted);
-          font-family: 'Syne', sans-serif;
-          font-weight: 600;
-          letter-spacing: 0.07em;
-          display: block;
-          margin-bottom: 7px;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
 
         @media (max-width: 767px) {
           .contact-container { padding: 0 16px; }
           .contact-grid { grid-template-columns: 1fr; gap: 24px; }
-          .form-row { grid-template-columns: 1fr; gap: 14px; }
         }
       `}</style>
     </div>

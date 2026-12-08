@@ -64,22 +64,38 @@ const certs = [
 
 const timeline = [
   {
-    period: "Jun 2024 – Jun 2025",
+    period: "Mar 2024 to Mar 2025",
     role: "WordPress Developer",
-    company: "Freelance / Agency",
+    company: "OneHoster",
     type: "work",
-    desc: "Built and maintained WordPress websites for clients. Developed custom themes, plugins, and handled SEO optimization for improved search rankings.",
     color: "#6c63ff",
-    pills: ["WordPress", "SEO", "1 Year"],
   },
   {
-    period: "2023 – 2024",
-    role: "Full Stack React & Python Track",
-    company: "ITI — Information Technology Institute",
+    period: "Jun to Aug 2024",
+    role: "Freelance Developer",
+    company: "self-employed",
+    type: "work",
+    color: "#8b5cf6",
+  },
+  {
+    period: "Mar to Jul 2025",
+    role: "ITI Full-Stack Python Intensive",
     type: "education",
-    desc: "Intensive full-stack program covering React, Next.js, Python, Django, Flask, databases, and deployment. Built real-world capstone projects.",
     color: "#43e97b",
-    badge: true,
+  },
+  {
+    period: "Jun to Sep 2023",
+    role: "Frontend Development Diploma",
+    company: "Route IT Training Center",
+    type: "education",
+    color: "#61dafb",
+  },
+  {
+    period: "2016 to 2021",
+    role: "B.Sc. Physics and Chemistry",
+    company: "Alexandria University",
+    type: "education",
+    color: "#43e97b",
   },
 ];
 
@@ -95,7 +111,13 @@ export default function AboutClient() {
             The Developer <span className="accent-text">Behind the Code</span>
           </h1>
           <p style={{ fontSize: 17, color: "var(--text-muted)", maxWidth: 580, margin: "0 auto", lineHeight: 1.8 }}>
-            I'm Mostafa Bahaa, a passionate Full Stack Developer from Egypt. I love building things that live on the internet — from beautifully crafted UIs to solid, scalable backends.
+            I&apos;m a full-stack developer based in Alexandria, Egypt. I take a product from an empty repo to something people use: the database, the API, the interface and the deployment.
+            <br /><br />
+            Most of my work is client work, built solo. A parliamentary services portal running in production for an Egyptian MP. An Arabic ERP that small trading businesses run offline on a phone. An e-commerce store with its own order dashboard. A QR menu and a wedding invitation for local businesses.
+            <br /><br />
+            Next.js, TypeScript and React on the front; Django and PostgreSQL on the back. I use Google Apps Script when a client needs to edit their own data without me.
+            <br /><br />
+            I&apos;m looking for a full-stack or front-end role where I can keep shipping end to end.
           </p>
         </motion.div>
 
@@ -143,15 +165,8 @@ export default function AboutClient() {
                     <div style={{ flex: 1 }}>
                       <h3 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 16, marginBottom: 4, lineHeight: 1.3 }}>
                         {item.role}
-                        {item.badge && (
-                          <span style={{
-                            marginLeft: 8, background: "linear-gradient(135deg, #6c63ff, #43e97b)",
-                            borderRadius: 6, padding: "2px 8px", fontSize: 10, fontWeight: 700,
-                            color: "white", verticalAlign: "middle", display: "inline-block",
-                          }}>🎓 ITI</span>
-                        )}
                       </h3>
-                      <p style={{ color: "var(--accent)", fontSize: 13, fontWeight: 600 }}>{item.company}</p>
+                      {item.company && <p style={{ color: "var(--accent)", fontSize: 13, fontWeight: 600 }}>{item.company}</p>}
                     </div>
                     <span style={{
                       fontSize: 11, color: "var(--text-muted)", background: "rgba(255,255,255,0.04)",
@@ -159,14 +174,6 @@ export default function AboutClient() {
                       whiteSpace: "nowrap", alignSelf: "flex-start", flexShrink: 0,
                     }}>{item.period}</span>
                   </div>
-                  <p style={{ fontSize: 14, color: "var(--text-muted)", lineHeight: 1.7, marginTop: 10 }}>{item.desc}</p>
-                  {item.pills && (
-                    <div style={{ marginTop: 12, display: "flex", gap: 8, flexWrap: "wrap" }}>
-                      {item.pills.map(p => (
-                        <span key={p} className="skill-pill" style={{ fontSize: 11 }}>{p}</span>
-                      ))}
-                    </div>
-                  )}
                 </div>
               </motion.div>
             ))}

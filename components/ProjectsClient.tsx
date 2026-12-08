@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { HiExternalLink } from "react-icons/hi";
 import { projects } from "@/lib/projects";
 
@@ -19,7 +20,7 @@ export default function ProjectsClient() {
         <motion.div {...fadeUp()} style={{ textAlign: "center", marginBottom: 60 }}>
           <span className="section-tag">Portfolio</span>
           <h1 className="projects-title">
-            Projects I've <span className="accent-text">Built</span>
+            Projects I&apos;ve <span className="accent-text">Built</span>
           </h1>
           <p style={{ fontSize: 16, color: "var(--text-muted)", maxWidth: 520, margin: "0 auto", lineHeight: 1.8 }}>
             Real-world products for real clients — e-commerce, ERP, digital menus and invitations — plus team collaborations and personal builds. Each one includes what it does, what I built and the tech behind it.
@@ -45,6 +46,26 @@ export default function ProjectsClient() {
                 <div className="featured-badge">⭐ Featured</div>
               )}
 
+              <div style={{
+                position: "relative",
+                width: "100%",
+                aspectRatio: "16 / 9",
+                overflow: "hidden",
+                border: "1px solid var(--border)",
+                borderRadius: 16,
+                marginTop: 16,
+                marginBottom: 24,
+              }}>
+                <Image
+                  src={project.image}
+                  alt={`${project.title} screenshot`}
+                  fill
+                  sizes="(max-width: 767px) 100vw, 1100px"
+                  loading="lazy"
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
+
               <div className="proj-inner">
                 {/* Left */}
                 <div>
@@ -52,7 +73,7 @@ export default function ProjectsClient() {
                     <span style={{ fontSize: 32, flexShrink: 0 }}>{project.emoji}</span>
                     <div>
                       <span style={{ fontSize: 11, color: project.color, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", fontFamily: "'Syne', sans-serif", display: "block" }}>
-                        {project.type}
+                        {project.label}
                       </span>
                       <h2 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: "clamp(16px, 3vw, 20px)", lineHeight: 1.2 }}>{project.title}</h2>
                     </div>
@@ -84,7 +105,7 @@ export default function ProjectsClient() {
                     className="btn-primary"
                     style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 8, fontSize: 13, padding: "10px 20px" }}
                   >
-                    <HiExternalLink size={16} /> Live Demo
+                    <HiExternalLink size={16} /> {project.linkLabel ?? "Live Demo"}
                   </motion.a>)}
                 </div>
 

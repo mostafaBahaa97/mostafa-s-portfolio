@@ -37,7 +37,7 @@ export default function HomeClient() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="hero-title"
             >
-              Hi, I'm <br />
+              Hi, I&apos;m <br />
               <span className="accent-text">Mostafa</span><br />
               Bahaa
             </motion.h1>
@@ -47,12 +47,7 @@ export default function HomeClient() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="hero-desc"
             >
-              Full Stack Developer building modern, scalable web apps with{" "}
-              <strong style={{ color: "var(--text)" }}>React</strong>,{" "}
-              <strong style={{ color: "var(--text)" }}>Next.js</strong>,{" "}
-              <strong style={{ color: "var(--text)" }}>Python</strong> &{" "}
-              <strong style={{ color: "var(--text)" }}>Django</strong>.
-              From pixel-perfect UIs to robust backends.
+              I build complete web products on my own: Next.js and React on the front, Django and PostgreSQL behind. Seven of them are live in production right now.
             </motion.p>
 
             <motion.div
@@ -92,7 +87,7 @@ export default function HomeClient() {
                 ))}
               </div>
               <div style={{ width: 1, height: 32, background: "var(--border)", flexShrink: 0 }} />
-              {[["15+", "Projects"], ["3+", "Years Exp"]].map(([num, label]) => (
+              {[["7", "Live Projects"], ["3+", "Years Exp"]].map(([num, label]) => (
                 <div key={label}>
                   <div style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: 22, color: "var(--accent)" }}>{num}</div>
                   <div style={{ fontSize: 12, color: "var(--text-muted)" }}>{label}</div>
@@ -142,8 +137,8 @@ export default function HomeClient() {
 
                 <div style={{ textAlign: "center", marginBottom: 24 }}>
                   <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: 18, fontWeight: 700, marginBottom: 4 }}>Mostafa Bahaa</h3>
-                  <p style={{ color: "var(--accent)", fontSize: 14, fontWeight: 500 }}>Full Stack Developer</p>
-                  <p style={{ color: "var(--text-muted)", fontSize: 13, marginTop: 4 }}>📍Alexanderia , Egypt</p>
+                  <p style={{ color: "var(--accent)", fontSize: 14, fontWeight: 500 }}>Full-Stack Developer</p>
+                  <p style={{ color: "var(--text-muted)", fontSize: 13, marginTop: 4 }}>📍Alexandria, Egypt</p>
                 </div>
 
                 {/* Tech stack */}
@@ -173,7 +168,7 @@ export default function HomeClient() {
                   <div style={{ fontSize: 22, flexShrink: 0 }}>🎓</div>
                   <div>
                     <p style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 13, color: "var(--text)" }}>ITI Graduate</p>
-                    <p style={{ fontSize: 12, color: "var(--text-muted)" }}>Full Stack React & Python Track</p>
+                    <p style={{ fontSize: 12, color: "var(--text-muted)" }}>Full-Stack React & Python Track</p>
                   </div>
                 </div>
 

@@ -6,7 +6,9 @@ export interface Project {
   slug: string;
   title: string;
   url: string;
-  type: string;
+  label: string;
+  image: string;
+  linkLabel?: string;
   category: "Client Work" | "Team Project" | "Personal Project";
   emoji: string;
   color: string;
@@ -21,12 +23,34 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  
+  {
+    slug: "hazem-el-rayan-parliamentary-services-portal",
+    title: "Hazem El-Rayan — Parliamentary Services Portal",
+    url: "https://hazem-elrayan.com",
+    label: "Client work · Built solo · In production",
+    image: "/projects/hazem-el-rayan-parliamentary-services-portal.png",
+    category: "Client Work",
+    emoji: "🌐",
+    color: "#6c63ff",
+    solo: true,
+    featured: true,
+    tagline: "A civic services portal for an Egyptian Member of Parliament.",
+    desc: "A civic services portal for an Egyptian Member of Parliament. Citizens submit service requests, file complaints and follow their case status in real time. Staff manage everything from a full admin dashboard, with a public news feed alongside it. Arabic-first RTL interface, Django REST API and PostgreSQL behind a Next.js front end.",
+    role: "Built solo: Next.js front end, Django REST API and PostgreSQL.",
+    highlights: [
+      "Citizens submit service requests and file complaints",
+      "Real-time case status tracking",
+      "Staff admin dashboard and public news feed",
+      "Arabic-first RTL interface",
+    ],
+    tech: ["Next.js", "Django REST", "PostgreSQL", "RTL Arabic", "Admin dashboard"],
+  },
   {
     slug: "erp-system",
     title: "ERP System",
     url: "https://demo-erp-lilac.vercel.app/", // TODO: حط لينك اللايف ديمو
-    type: "Business Management (PWA)",
+    label: "Business Management (PWA)",
+    image: "/projects/erp-system.png",
     category: "Client Work",
     emoji: "📊",
     color: "#3b82f6",
@@ -49,43 +73,24 @@ export const projects: Project[] = [
     slug: "tasbeeh-app",
     title: "Tasbeeh App",
     url: "https://tasbeeh-app-coral.vercel.app/",
-    type: "Islamic Utility App",
-    category: "Personal Project",
+    label: "Client work · Built solo",
+    image: "/projects/tasbeeh-app.png",
+    category: "Client Work",
     emoji: "📿",
     color: "#43e97b",
     solo: true,
     tagline: "A minimal digital dhikr counter for daily Azkar.",
-    desc: "A distraction-free counter for daily remembrances. Built solo as a fast, focused project with a calm interface that makes counting Azkar simple on a phone.",
+    desc: "A distraction-free counter for daily remembrances. Built solo for a client with a calm interface that makes counting Azkar simple on a phone.",
     role: "Solo build: idea, UI and deployment.",
     highlights: ["Daily Azkar with counters", "Minimal, distraction-free UI", "Fast solo build with vibe coding"],
     tech: ["React", "JavaScript", "CSS"],
   },
   {
-    slug: "application-tracker",
-    title: "Personal Application Tracker",
-    url: "https://hazem-elrayan.com/",
-    type: "Full Stack Web App",
-    category: "Personal Project",
-    emoji: "🌐",
-    color: "#6c63ff",
-    solo: true,
-    featured: true,
-    tagline: "Personal website with an application submission and real-time status tracking portal.",
-    desc: "A full-stack website where users submit applications and follow their status in real time. Self-hosted on a VPS with a Django backend, PostgreSQL database and a server-rendered Next.js front end.",
-    role: "Full stack: front end, API, database and VPS deployment.",
-    highlights: [
-      "Application submission & tracking portal",
-      "Self-hosted on a VPS, deployed end to end",
-      "PostgreSQL for persistent data",
-      "Server-side rendering with Next.js",
-    ],
-    tech: ["Next.js", "Django", "PostgreSQL", "VPS", "Python"],
-  },
-  {
     slug: "gallery-republic",
     title: "Gallery Republic",
     url: "https://demo-gallery-republic.vercel.app/", // TODO: حط لينك اللايف ديمو
-    type: "E-Commerce + Admin Dashboard",
+    label: "E-Commerce + Admin Dashboard",
+    image: "/projects/gallery-republic.png",
     category: "Client Work",
     emoji: "🏺",
     color: "#d4af37",
@@ -108,7 +113,8 @@ export const projects: Project[] = [
     slug: "alexander-menu",
     title: "Alexander Restaurant Menu",
     url: "https://alexander-menu-silk.vercel.app/", // TODO: حط لينك اللايف ديمو
-    type: "Digital Menu Website",
+    label: "Digital Menu Website",
+    image: "/projects/alexander-menu.png",
     category: "Client Work",
     emoji: "🍽️",
     color: "#D4AF37",
@@ -129,17 +135,19 @@ export const projects: Project[] = [
     slug: "wedding-invitation",
     title: "Digital Wedding Invitation",
     url: "https://rana-wedding.vercel.app/", // TODO: حط لينك اللايف ديمو
-    type: "Interactive Invitation",
+    label: "Completed project",
+    image: "/projects/wedding-invitation.png",
+    linkLabel: "View project",
     category: "Client Work",
     emoji: "💍",
     color: "#ff6584",
     solo: true,
-    tagline: "A romantic Arabic wedding invitation with countdown, venue map and a private guest-wishes inbox.",
-    desc: "A shareable invitation link guests open on their phones. It starts with an animated intro and a “tap to open” screen that starts the wedding music, then shows the calendar, a live countdown, venue details with a map link, and a form where guests leave a congratulation message. The messages are stored in Google Sheets and read by the couple on a password-protected page.",
+    tagline: "A completed Arabic wedding invitation with venue map and a private guest-wishes inbox.",
+    desc: "A shareable invitation link guests open on their phones. It starts with an animated intro and a “tap to open” screen that starts the wedding music, then shows the calendar, ceremony details, venue information with a map link, and a form where guests leave a congratulation message. The messages are stored in Google Sheets and read by the couple on a password-protected page.",
     role: "Design, front-end, secure API route and Google Sheets integration.",
     highlights: [
       "Animated loading screen, tap-to-open gate with background music, floating hearts",
-      "Live countdown to the ceremony and an auto-built month calendar",
+      "Ceremony date and an auto-built month calendar",
       "One-tap “open location” button for the venue",
       "Guest wishes form → server API route → Google Sheet (secret key never exposed to the browser)",
       "Password-protected /messages page where the couple read all wishes",
@@ -151,7 +159,8 @@ export const projects: Project[] = [
     slug: "movie-app",
     title: "Movie App",
     url: "https://movie-app-reactjs-beige.vercel.app/",
-    type: "API-Powered App",
+    label: "API-Powered App",
+    image: "/projects/movie-app.png",
     category: "Team Project",
     emoji: "🎬",
     color: "#f7b731",
@@ -168,5 +177,4 @@ export const projects: Project[] = [
     ],
     tech: ["React", "API Integration", "JavaScript", "CSS"],
   },
-  
 ];

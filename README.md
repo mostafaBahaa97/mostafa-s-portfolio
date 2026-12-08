@@ -30,7 +30,7 @@ components/
   HomeClient.tsx    # Home page content
   AboutClient.tsx   # About page content
   ProjectsClient.tsx # Projects page content
-  ContactClient.tsx # Contact form (Formspree)
+  ContactClient.tsx # Contact details
 ```
 
 ## 🌐 Deploy to Vercel
@@ -53,7 +53,7 @@ git push -u origin main
 | Your name / bio | `components/HomeClient.tsx` |
 | Skills & experience | `components/AboutClient.tsx` |
 | Projects | `components/ProjectsClient.tsx` |
-| Contact form endpoint | `components/ContactClient.tsx` (Formspree ID) |
+| Contact details | `components/ContactClient.tsx` |
 | WhatsApp number | `components/WhatsAppButton.tsx` |
 | SEO metadata | `app/layout.tsx` |
 | Site URL (canonical) | `app/layout.tsx` → `app/sitemap.ts` |
@@ -65,7 +65,6 @@ git push -u origin main
 - **Styling**: Tailwind CSS + Custom CSS variables
 - **Animations**: Framer Motion
 - **Icons**: React Icons
-- **Contact Form**: Formspree
 - **Fonts**: Syne + DM Sans (Google Fonts)
 - **SEO**: Metadata API, Open Graph, JSON-LD, Sitemap, Robots.txt
 
